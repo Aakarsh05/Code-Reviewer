@@ -1,0 +1,14 @@
+name: CommCode++ Review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run Review
+        run: |
+          pip install requests
+          python github-app/bot.py
